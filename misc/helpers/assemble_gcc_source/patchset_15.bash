@@ -1,6 +1,6 @@
 #!/raven/bin/bash
 
-GCCVERSION=15.2.0
+GCCVERSION=15.3.0
 DRACO=/home/marino/draco/v15
 EXPANSE=/home/marino/GCC-TEST
 DIFFPROG=/usr/bin/diff

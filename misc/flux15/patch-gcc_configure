@@ -1,4 +1,4 @@
---- gcc/configure.orig	2026-02-24 00:50:44 UTC
+--- gcc/configure.orig	2026-09-09 21:58:04 UTC
 +++ gcc/configure
 @@ -812,6 +812,7 @@ LDEXP_LIB
  ZSTD_INCLUDE
@@ -23,17 +23,17 @@
  
  # Some systems put ldexp and frexp in libm instead of libc; assume
  # they're both in the same place.  jcf-dump needs them.
-@@ -33640,6 +33649,13 @@ case "$target" in
+@@ -33645,6 +33654,13 @@ case "$target" in
+       gcc_cv_target_dl_iterate_phdr=no
+     fi
      ;;
-   *-*-dragonfly* | *-*-freebsd*)
-     if grep dl_iterate_phdr $target_header_dir/sys/link_elf.h > /dev/null 2>&1; then
-+      gcc_cv_target_dl_iterate_phdr=yes
-+    else
-+      gcc_cv_target_dl_iterate_phdr=no
-+    fi
-+    ;;
 +  *-*-netbsd*)
 +    if grep dl_iterate_phdr $target_header_dir/link_elf.h > /dev/null 2>&1; then
-       gcc_cv_target_dl_iterate_phdr=yes
-     else
-       gcc_cv_target_dl_iterate_phdr=no
++       gcc_cv_target_dl_iterate_phdr=yes
++    else
++       gcc_cv_target_dl_iterate_phdr=no
++    fi
++    ;;
+   *-linux-musl*)
+     gcc_cv_target_dl_iterate_phdr=yes
+     ;;

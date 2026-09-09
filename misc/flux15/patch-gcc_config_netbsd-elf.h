@@ -1,14 +1,16 @@
---- gcc/config/netbsd-elf.h.orig	2021-10-14 01:03:51 UTC
+--- gcc/config/netbsd-elf.h.orig	2026-09-09 21:49:22 UTC
 +++ gcc/config/netbsd-elf.h
-@@ -80,6 +80,7 @@ along with GCC; see the file COPYING3.
+@@ -80,8 +80,8 @@ along with GCC; see the file COPYING3.  If not see
    "%{assert*} %{R*} %{rpath*} \
     %{shared:-shared} \
     %{symbolic:-Bsymbolic} \
 +   %{!static:-rpath @PREFIX@/@GCCAUX@/lib:@LOCALBASE@/lib} \
     %{!shared: \
-      -dc -dp \
+-     -dc -dp \
       %{!nostdlib: \
-@@ -101,6 +102,9 @@ along with GCC; see the file COPYING3.
+        %{!r: \
+ 	 %{!e*:-e %(netbsd_entry_point)}}} \
+@@ -101,6 +101,9 @@ along with GCC; see the file COPYING3.  If not see
  #undef SUBTARGET_EXTRA_SPECS
  #define SUBTARGET_EXTRA_SPECS   NETBSD_SUBTARGET_EXTRA_SPECS
  
