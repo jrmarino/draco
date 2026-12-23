@@ -178,23 +178,6 @@
  /* Use --as-needed -lgcc_s for eh support.  */
  #ifdef HAVE_LD_AS_NEEDED
  #define USE_LD_AS_NEEDED 1
---- gcc/config.gcc.orig
-+++ gcc/config.gcc
-@@ -1047,8 +1047,12 @@ case ${target} in
-   sol2_tm_file_head="elfos.h ${cpu_type}/sysv4.h"
-   sol2_tm_file_tail="${cpu_type}/sol2.h sol2.h"
-   sol2_tm_file="${sol2_tm_file_head} ${sol2_tm_file_tail}"
--  # __cxa_atexit was introduced in Solaris 11.4.
--  default_use_cxa_atexit=yes
-+  case ${target} in
-+    *-*-solaris2.11.[456789])
-+      # __cxa_atexit was introduced in Solaris 11.4.
-+      default_use_cxa_atexit=yes
-+      ;;
-+  esac
-   use_gcc_stdint=wrap
-   if test x$gnu_ld = xyes; then
-     tm_file="usegld.h ${tm_file}"
 --- gcc/configure.orig
 +++ gcc/configure
 @@ -812,6 +812,7 @@ LDEXP_LIB
