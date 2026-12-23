@@ -255,24 +255,32 @@
  with Namet;       use Namet;
  with Opt;         use Opt;
  with Osint;       use Osint;
-@@ -1258,33 +1257,12 @@ procedure Gnatls is
-          Ada_Prj_Path      : String_Access;
+@@ -48,7 +47,7 @@ with GNAT.Command_Line;         use GNAT.Command_Line;
+ 
+ with GNAT.Case_Util;            use GNAT.Case_Util;
+ with GNAT.Command_Line;         use GNAT.Command_Line;
+-with GNAT.Directory_Operations; use GNAT.Directory_Operations;
++with GNAT.Directory_Operations;
+ with GNAT.OS_Lib;               use GNAT.OS_Lib;
+ 
+ procedure Gnatls is
+@@ -1259,31 +1258,10 @@ procedure Gnatls is
           --  The path name(s) of directories where project files may reside.
           --  May be empty.
--
+ 
 -         Prefix  : String_Ptr;
 -         Runtime : String_Ptr;
 -
 -         procedure Add_Target (Suffix : String);
 -         --  Add :<prefix>/<target>/Suffix to the project path
- 
+-
           FD  : File_Descriptor;
           Len : Integer;
- 
+-
 -         ----------------
 -         -- Add_Target --
 -         ----------------
--
+ 
 -         procedure Add_Target (Suffix : String) is
 -            Extra_Sep : constant String :=
 -               (if Target_Name (Target_Name'Last) = '/' then
@@ -280,16 +288,15 @@
 -                else
 -                  (1 => Directory_Separator));
 -            --  Note: Target_Name has a trailing / when it comes from Sdefault
-+         pragma Unreferenced (Runtime_Name);
- 
+-
 -         begin
 -            Add_Str_To_Name_Buffer
 -              (Path_Separator & Prefix.all & Target_Name & Extra_Sep & Suffix);
 -         end Add_Target;
--
++         pragma Unreferenced (Runtime_Name);
+ 
        --  Start of processing for Initialize_Default_Project_Path
  
-       begin
 @@ -1463,81 +1441,14 @@ procedure Gnatls is
           --  Set the initial value of Current_Project_Path
  
@@ -321,10 +328,7 @@
 -                           "lib" & Directory_Separator & "gnat");
 -
 -                        --  $prefix/$target/$runtime/share/gpr
-+            --  /raven/share/gpr
-+            Add_Str_To_Name_Buffer (Path_Separator &
-+              "@LOCALBASE@/share/gpr");
- 
+-
 -                        Add_Target
 -                          (Runtime_Name & Directory_Separator &
 -                             "share" & Directory_Separator & "gpr");
@@ -348,7 +352,10 @@
 -                  end if;
 -
 -                  --  $prefix/$target/lib/gnat
--
++            --  /raven/share/gpr
++            Add_Str_To_Name_Buffer (Path_Separator &
++              "@LOCALBASE@/share/gpr");
+ 
 -                  Add_Target
 -                    ("lib" & Directory_Separator & "gnat");
 -

@@ -56,6 +56,16 @@
  
  
  /* Use --as-needed -lgcc_s for eh support.  */
+--- gcc/config/freebsd-spec.h.orig
++++ gcc/config/freebsd-spec.h
+@@ -37,6 +37,7 @@ see the files COPYING3 and COPYING.RUNTIME respectivel
+   do									\
+     {									\
+ 	builtin_define_with_int_value ("__FreeBSD__", FBSD_MAJOR);	\
++	builtin_define_with_int_value ("__MidnightBSD__", 3);		\
+ 	builtin_define_std ("unix");					\
+ 	builtin_define ("__KPRINTF_ATTRIBUTE__");		       	\
+ 	builtin_assert ("system=unix");					\
 --- gcc/config/sol2.h.orig
 +++ gcc/config/sol2.h
 @@ -378,6 +378,7 @@ along with GCC; see the file COPYING3.  If not see
