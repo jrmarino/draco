@@ -107,7 +107,7 @@
 +
 +  int testfd;
 +  char *datadir = getenv ("ANDROID_DATA");
- 
++
 +  if (datadir == NULL)
 +    strncpy (tmp_filename, "/data/local/tmp/gnat-XXXXXX", L_tmpnam);
 +  else
@@ -121,7 +121,7 @@
 +    }
 +
 +  char *sdcard = getenv ("EXTERNAL_STORAGE");
-+
+ 
 +  if (sdcard == NULL)
 +    strncpy (tmp_filename, "/sdcard/gnat-XXXXXX", L_tmpnam);
 +  else
@@ -139,7 +139,7 @@
  #elif defined (__linux__) || defined (__FreeBSD__) || defined (__NetBSD__) \
    || defined (__OpenBSD__) || defined (__GLIBC__) || defined (__ANDROID__) \
    || defined (__DragonFly__) || defined (__QNX__)
-@@ -3714,7 +3756,71 @@ void __gnat_killprocesstree (int pid, int sig_num)
+@@ -3714,7 +3756,69 @@ void __gnat_killprocesstree (int pid, int sig_num)
       The 5th and 6th words are the pid and the 7th and 8th the ppid.
       See: /usr/include/sys/procfs.h (struct pstatus).
    */
@@ -202,18 +202,16 @@
 +              fd_set * exceptfds, struct timeval * timeout) {
 +   return select (nfds, readfds, writefds, exceptfds, timeout);
 +}
-+#if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__NetBSD__)
 +int
 +__gnat_socket (int domain, int type, int protocol) {
 +   return socket (domain, type, protocol);
 +}
-+#endif // __FreeBSD__ || __DragonFly__ || __NetBSD__
  
  #if defined (_WIN32)
  
 --- gcc/ada/adaint.h.orig
 +++ gcc/ada/adaint.h
-@@ -348,6 +348,31 @@ extern const void * __gnat_get_executable_load_address
+@@ -348,6 +348,29 @@ extern const void * __gnat_get_executable_load_address
  
  extern const void * __gnat_get_executable_load_address  (void);
  
@@ -233,10 +231,8 @@
 +extern int    __gnat_gettimeofday  (struct timeval *, struct timezone *);
 +#include <sys/select.h>
 +extern int    __gnat_select        (int, fd_set *, fd_set *, fd_set *, struct timeval *);
-+#if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__NetBSD__)
 +#include <sys/socket.h>
 +extern int    __gnat_socket        (int, int, int);
-+#endif
 +#if defined(__NetBSD__)
 +extern int    __gnat_clock_getres  (clockid_t, struct timespec *);
 +extern int    __gnat_clock_gettime (clockid_t, struct timespec *);
@@ -1285,6 +1281,17 @@
     pragma Inline (C_Setsockopt);
     pragma Import (C, C_Shutdown, "shutdown");
     pragma Import (C, C_Socketpair, "socketpair");
+--- gcc/ada/libgnat/g-socthi.adb.orig
++++ gcc/ada/libgnat/g-socthi.adb
+@@ -114,7 +114,7 @@ package body GNAT.Sockets.Thin is
+      (Domain   : C.int;
+       Typ      : C.int;
+       Protocol : C.int) return C.int;
+-   pragma Import (C, Syscall_Socket, "socket");
++   pragma Import (C, Syscall_Socket, "__gnat_socket");
+ 
+    procedure Disable_SIGPIPE (S : C.int);
+    pragma Import (C, Disable_SIGPIPE, "__gnat_disable_sigpipe");
 --- gcc/ada/libgnat/s-osprim__posix.adb.orig
 +++ gcc/ada/libgnat/s-osprim__posix.adb
 @@ -48,7 +48,7 @@ package body System.OS_Primitives is
